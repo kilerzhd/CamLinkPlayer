@@ -1,40 +1,39 @@
 # CamLink Player 🎮
 
-A low-latency video player designed for game capture devices (Elgato Cam Link, USB Video Capture Cards, etc.). Play your PS5, Nintendo Switch, or Xbox directly on your PC screen with minimal lag and synced audio.
+An ultra-low-latency console monitor designed for HDMI USB capture cards (Elgato Cam Link, Ugreen, AverMedia, MS2109/MS2130, etc.). Play your PS5, Nintendo Switch, or Xbox directly on your PC screen with near-instantaneous response and zero-delay audio.
 
-## Features
+## ✨ Key Features
 
-- **Low Latency**: Optimized for real-time gaming.
-- **Audio Sync**: Manual audio delay adjustment to match video processing time.
-- **Auto-Detect**: Automatically finds your capture card.
-- **Fullscreen**: Immersive gaming experience.
-- **Auto-Hide UI**: Controls disappear during gameplay.
+- **⚡ Dual Low-Latency Display Engine**:
+  - **WebGL2 Direct Worker (`desynchronized`)**: Pulls raw `VideoFrame` buffers (`maxBufferSize: 1`) directly from UVC into a dedicated GPU worker to bypass Chromium's VSync smoothness queue.
+  - **Direct Hardware Overlay**: Native `<video>` pipeline with `LowDelayVideoRenderingOnLiveStream` and Windows DirectComposition / MPO promotion for tear-free VSync.
+- **📊 Live Telemetry HUD**: Real-time negotiated resolution, FPS, frame interval (`ms`), active engine, and audio latency (`T` to pin).
+- **🎨 Zero-Latency GPU Picture Tuning**: Single-pass shader for **Full RGB Range (16–235 ➔ 0–255)** (fixes washed-out HDMI blacks), **CAS Sharpness**, Contrast, Saturation, and Brightness.
+- **🔊 Zero-Delay WebAudio & Output Routing**: Direct 48 kHz audio bypass at `0 ms` with adjustable A/V sync offset (`0–250 ms`) and dedicated PC output device selection (`setSinkId`).
+- **🖥️ Pro Gaming Monitor OSD**: Compact auto-hiding bottom dock, instant PNG screenshots saved to `Pictures/CamLink Captures` + copied to clipboard (`S`), Always-on-Top (`P`), and multi-monitor anti-throttling.
 
-## How to use
+## ⌨️ Keyboard Shortcuts
 
-1. Connect your capture card to your PC.
-2. Launch **CamLink Player**.
-3. Select your Video and Audio sources.
-4. Adjust the **Audio Delay** if the sound is slightly ahead of the video (usually 50-100ms).
-5. Click **Démarrer** and go Fullscreen (`F` or double-click).
+| Key | Action |
+| :--- | :--- |
+| `F` / Double-Click | Toggle Fullscreen |
+| `M` | Mute / Unmute Audio |
+| `+` / `-` | Adjust Volume |
+| `S` | Instant Screenshot (Disk + Clipboard) |
+| `T` | Pin / Auto-hide FPS & Latency HUD |
+| `P` | Pin Window Always-on-Top |
+| `R` | Reconnect USB Capture Stream |
+| `H` | Show / Hide OSD |
 
-## Development
-
-To run from source:
+## 🛠️ Development
 
 ```bash
 npm install
 npm start
 ```
 
-To build the installer:
+Build the Windows installer (`.exe`):
 
 ```bash
 npm run build
 ```
-
-## Built With
-
-- [Electron](https://www.electronjs.org/)
-- WebRTC / MediaDevices API
-- Web Audio API (for zero-latency processing)
